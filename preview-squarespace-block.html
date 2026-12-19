@@ -594,12 +594,14 @@
 /* Default layout (image right): text and buttons in columns 1-7, figure in
    columns 8-12 spanning both rows. */
 .typo-preview .sh-section .sh-text {
-  grid-column: 1 / 8;
+  grid-column-start: 1;
+  grid-column-end: 8;
   grid-row: 1;
 }
 
 .typo-preview .sh-section .sh-actions {
-  grid-column: 1 / 8;
+  grid-column-start: 1;
+  grid-column-end: 8;
   grid-row: 2;
   display: flex;
   flex-wrap: wrap;
@@ -608,8 +610,10 @@
 }
 
 .typo-preview .sh-section .sh-figure {
-  grid-column: 8 / 13;
-  grid-row: 1 / 3;
+  grid-column-start: 8;
+  grid-column-end: 13;
+  grid-row-start: 1;
+  grid-row-end: 3;
   align-self: stretch;
   display: flex;
   flex-direction: column;
@@ -619,12 +623,14 @@
 /* Image left on desktop: DOM order is unchanged so screen readers still
    read the text first. */
 .typo-preview .sh-section--image-left .sh-figure {
-  grid-column: 1 / 6;
+  grid-column-start: 1;
+  grid-column-end: 6;
 }
 
 .typo-preview .sh-section--image-left .sh-text,
 .typo-preview .sh-section--image-left .sh-actions {
-  grid-column: 6 / 13;
+  grid-column-start: 6;
+  grid-column-end: 13;
 }
 
 /* Text block */

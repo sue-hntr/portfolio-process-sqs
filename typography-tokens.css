@@ -1,3 +1,4 @@
+/* tokens v1.1 */
 /* ==========================================================================
    SUZANNE-HUNTER.COM — DESIGN TOKEN SYSTEM
    Squarespace 7.1 — Design → Custom CSS
@@ -537,14 +538,18 @@ section.page-section {
 }
 
 /* Default layout (image right): text and buttons in columns 1-7, figure in
-   columns 8-12 spanning both rows. */
+   columns 8-12 spanning both rows.
+   Grid lines use -start/-end longhands, not slashes: Squarespace compiles
+   Custom CSS with LESS, which reads a slash between numbers as division. */
 .sh-section .sh-text {
-  grid-column: 1 / 8;
+  grid-column-start: 1;
+  grid-column-end: 8;
   grid-row: 1;
 }
 
 .sh-section .sh-actions {
-  grid-column: 1 / 8;
+  grid-column-start: 1;
+  grid-column-end: 8;
   grid-row: 2;
   display: flex;
   flex-wrap: wrap;
@@ -553,8 +558,10 @@ section.page-section {
 }
 
 .sh-section .sh-figure {
-  grid-column: 8 / 13;
-  grid-row: 1 / 3;
+  grid-column-start: 8;
+  grid-column-end: 13;
+  grid-row-start: 1;
+  grid-row-end: 3;
   align-self: stretch;
   display: flex;
   flex-direction: column;
@@ -564,12 +571,14 @@ section.page-section {
 /* Image left on desktop: DOM order is unchanged so screen readers still
    read the text first. */
 .sh-section--image-left .sh-figure {
-  grid-column: 1 / 6;
+  grid-column-start: 1;
+  grid-column-end: 6;
 }
 
 .sh-section--image-left .sh-text,
 .sh-section--image-left .sh-actions {
-  grid-column: 6 / 13;
+  grid-column-start: 6;
+  grid-column-end: 13;
 }
 
 /* Text block */
